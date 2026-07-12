@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Danayal Johar — Growth Marketing &amp; Operations</title>
+<meta name="description" content="Portfolio of Danayal Johar — PGDM candidate at IMT Hyderabad, growth marketing, digital strategy &amp; event operations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#13233b;
+    --paper:#f6f3ec;
+    --paper-dim:#eeebe2;
+    --marigold:#e2972f;
+    --teal:#2f6e6a;
+    --coral:#e8604c;
+    --violet:#7d5ba6;
+    --graphite:#3c3a35;
+    --line: rgba(19,35,59,0.14);
+    --max: 980px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; position:relative;}
+  .cursor-glow{
+    position:fixed; width:440px; height:440px; border-radius:50%; pointer-events:none; z-index:1;
+    background:radial-gradient(circle, rgba(226,151,47,0.16) 0%, rgba(125,91,166,0.09) 45%, transparent 70%);
+    transform:translate(-50%,-50%); left:50%; top:20%; transition:left .25s ease-out, top .25s ease-out; will-change:left,top;
+  }
+  @media (max-width:860px){ .cursor-glow{display:none;} }
+  h1,h2,h3{font-family:'Fraunces',serif; margin:0; letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono',monospace; letter-spacing:0.02em;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+  a{color:inherit;}
+
+  /* ---------- Reach meter (signature scroll element) ---------- */
+  .reach-meter{
+    position:fixed; right:18px; top:50%; transform:translateY(-50%);
+    height:260px; width:56px; z-index:20;
+    display:flex; flex-direction:column; align-items:center;
+    pointer-events:none;
+  }
+  .reach-track{
+    position:relative; width:2px; height:100%; background:var(--line);
+  }
+  .reach-fill{
+    position:absolute; bottom:0; left:0; width:100%; background:var(--marigold);
+    height:0%; transition:height .12s linear;
+  }
+  .reach-dot{
+    position:absolute; left:50%; transform:translate(-50%,50%);
+    width:9px; height:9px; border-radius:50%; background:var(--ink);
+    bottom:0%; transition:bottom .12s linear;
+  }
+  .reach-label{
+    margin-top:10px; font-family:'IBM Plex Mono',monospace; font-size:11px;
+    text-align:center; color:var(--graphite); white-space:nowrap;
+  }
+  .reach-label b{display:block; color:var(--ink); font-size:14px;}
+  @media (max-width:860px){ .reach-meter{display:none;} }
+
+  .mobile-progress{position:fixed; top:0; left:0; height:3px; background:var(--marigold); width:0%; z-index:30;}
+
+  /* ---------- Nav ---------- */
+  header.site{
+    position:sticky; top:0; z-index:15;
+    background:rgba(246,243,236,0.92); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 28px;}
+  .monogram{
+    font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:14px;
+    border:1px solid var(--ink); padding:6px 10px; letter-spacing:0.08em;
+  }
+  nav.links{display:flex; gap:2px;}
+  nav.links a{
+    padding:10px 12px; font-family:'IBM Plex Mono',monospace; font-size:12px;
+    text-transform:uppercase; letter-spacing:0.09em; text-decoration:none;
+    color:var(--graphite); border-bottom:2px solid transparent;
+  }
+  nav.links a:hover, nav.links a.active{color:var(--ink); border-bottom-color:var(--marigold);}
+  .nav-cta{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; text-decoration:none;
+    padding:9px 14px; border:1px solid var(--ink); color:var(--ink);
+  }
+  .nav-cta:hover{background:var(--ink); color:var(--paper);}
+  .burger{display:none; flex-direction:column; gap:4px; background:none; border:none; cursor:pointer; padding:6px;}
+  .burger span{width:20px; height:2px; background:var(--ink); display:block;}
+  @media (max-width:760px){
+    nav.links{
+      position:fixed; top:57px; left:0; right:0; background:var(--paper);
+      flex-direction:column; padding:10px 28px; border-bottom:1px solid var(--line);
+      transform:translateY(-140%); transition:transform .3s ease; z-index:14;
+    }
+    nav.links.open{transform:translateY(0);}
+    nav.links a{padding:12px 0; border-bottom:1px solid var(--line);}
+    .nav-cta{display:none;}
+    .burger{display:flex;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:64px 0 40px; position:relative;}
+  .hero-top{display:flex; justify-content:space-between; align-items:center; gap:40px;}
+  .hero-text{flex:1; min-width:0;}
+  .eyebrow-line{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase;
+    letter-spacing:0.14em; color:var(--marigold); margin-bottom:18px;
+  }
+  h1.name{font-size:clamp(40px,8vw,70px); font-weight:600; line-height:0.98;}
+  h1.name em{font-style:italic; font-weight:500; color:var(--teal);}
+  .role-line{font-size:17px; color:var(--graphite); max-width:640px; margin:18px 0 0; line-height:1.6;}
+
+  .photo-frame{
+    flex-shrink:0; width:168px; height:168px; border-radius:50%;
+    position:relative; display:flex; align-items:center; justify-content:center;
+    background:conic-gradient(from 0deg, var(--marigold), var(--coral), var(--violet), var(--teal), var(--marigold));
+    padding:5px;
+    animation:spin-frame 8s linear infinite;
+  }
+  @keyframes spin-frame{ to{ transform:rotate(360deg); } }
+  .photo-inner{
+    width:100%; height:100%; border-radius:50%; background:var(--paper-dim);
+    display:flex; align-items:center; justify-content:center; overflow:hidden;
+    animation:spin-frame-rev 8s linear infinite;
+  }
+  @keyframes spin-frame-rev{ to{ transform:rotate(-360deg); } }
+  .photo-inner img{width:100%; height:100%; object-fit:cover; display:block;}
+  .photo-placeholder{
+    text-align:center; font-family:'IBM Plex Mono',monospace; color:var(--graphite);
+  }
+  .photo-placeholder .mono-init{font-family:'Fraunces',serif; font-size:34px; color:var(--ink); font-weight:600;}
+  .photo-placeholder small{display:block; font-size:9.5px; margin-top:4px; letter-spacing:0.04em; max-width:100px;}
+  @media (max-width:700px){
+    .hero-top{flex-direction:column-reverse; align-items:flex-start; gap:24px;}
+    .photo-frame{width:120px; height:120px;}
+  }
+
+  .stat-strip{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); margin-top:38px;
+    border-radius:10px; overflow:hidden;
+  }
+  .stat{background:var(--paper); padding:20px 16px; border-top:3px solid var(--marigold); transition:transform .2s ease, background .2s ease;}
+  .stat:nth-child(2){border-top-color:var(--coral);}
+  .stat:nth-child(3){border-top-color:var(--teal);}
+  .stat:nth-child(4){border-top-color:var(--violet);}
+  .stat:hover{transform:translateY(-3px); background:var(--paper-dim);}
+  .stat-num{font-family:'Fraunces',serif; font-size:30px; font-weight:600; color:var(--ink);}
+  .stat-label{font-size:12.5px; color:var(--graphite); margin-top:6px; line-height:1.4;}
+  @media (max-width:700px){ .stat-strip{grid-template-columns:1fr 1fr;} }
+
+  .stitch{border-top:1px dashed var(--line); margin:0;}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  section{padding:56px 0;}
+  .section-head{margin-bottom:30px;}
+  .tag-label{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase;
+    letter-spacing:0.14em; color:var(--teal); display:flex; align-items:center; gap:10px; margin-bottom:14px;
+  }
+  .tag-label .num{color:var(--marigold); font-weight:600;}
+  .tag-label::after{content:""; flex:1; height:1px; background:var(--line);}
+  .section-title{font-size:clamp(24px,3.4vw,32px); font-weight:600;}
+  .section-sub{font-size:15px; color:var(--graphite); margin-top:10px; max-width:620px; line-height:1.6;}
+
+  /* About */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:start;}
+  .about-grid p{font-size:16px; line-height:1.7; color:var(--graphite);}
+  .swatch-grid{display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line);}
+  .swatch{background:var(--paper); display:flex; align-items:center; gap:14px; padding:14px 16px; transition:background .2s, transform .2s;}
+  .swatch:hover{background:var(--paper-dim); transform:translateX(4px);}
+  .swatch-chip{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; width:30px; height:30px; color:var(--paper);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; border-radius:50%;
+    background:var(--marigold);
+  }
+  .swatch:nth-child(2) .swatch-chip{background:var(--coral);}
+  .swatch:nth-child(3) .swatch-chip{background:var(--teal);}
+  .swatch:nth-child(4) .swatch-chip{background:var(--violet);}
+  .swatch:nth-child(5) .swatch-chip{background:var(--ink);}
+  .swatch-name{font-size:14px; font-weight:600;}
+  .swatch-code{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--teal); margin-top:2px;}
+
+  /* Experience / role cards */
+  .role-card{
+    display:grid; grid-template-columns:200px 1fr; gap:24px;
+    padding:24px; margin-bottom:1px; background:var(--paper-dim); border:1px solid var(--line);
+    border-left:3px solid var(--marigold); cursor:pointer; transition:transform .2s, box-shadow .2s;
+  }
+  .role-card:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(19,35,59,0.08);}
+  .role-card .role-meta .org{font-weight:600; font-size:15px; display:block; margin-bottom:4px;}
+  .role-card .role-meta .when{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--teal); display:block; margin-top:4px;}
+  .role-chip{
+    display:inline-block; margin-top:10px; font-family:'IBM Plex Mono',monospace; font-size:10.5px;
+    padding:4px 8px; letter-spacing:0.06em; color:var(--paper); background:var(--teal); border-radius:4px;
+  }
+  .role-title{font-size:17px; font-weight:600; font-family:'Fraunces',serif; margin-bottom:4px;}
+  .role-card ul{
+    margin:0; padding-left:18px; color:var(--graphite); line-height:1.6;
+    max-height:0; overflow:hidden; transition:max-height .35s ease, margin-top .35s ease;
+  }
+  .role-card.open ul{max-height:300px; margin-top:12px;}
+  .role-card ul li{margin-bottom:6px; font-size:14.5px;}
+  .role-hint{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--marigold); margin-top:2px;}
+  @media (max-width:700px){ .role-card{grid-template-columns:1fr;} }
+
+  /* POR + Certs two column */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:10px;}
+  .alt-block h3{font-family:'IBM Plex Mono',monospace; font-size:13px; text-transform:uppercase; letter-spacing:0.1em; color:var(--teal); margin-bottom:16px;}
+  .por-item{padding:14px 0; border-top:1px dashed var(--line);}
+  .por-item:first-of-type{border-top:none;}
+  .por-item .role-org{font-weight:600; font-size:14.5px;}
+  .por-item .role-when{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--teal); display:block; margin:2px 0 6px;}
+  .por-item p{margin:0; font-size:14px; color:var(--graphite); line-height:1.5;}
+  .cert-list{margin:0; padding-left:18px; color:var(--graphite); line-height:1.8; font-size:14px;}
+  @media (max-width:700px){ .two-col{grid-template-columns:1fr;} }
+
+  /* Recognition */
+  .achieve-list{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line);}
+  .achieve-item{background:var(--paper); padding:20px; display:flex; gap:16px; align-items:flex-start; transition:transform .2s;}
+  .achieve-item:hover{transform:translateY(-3px);}
+  .rank{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600; color:var(--paper);
+    background:var(--marigold); padding:5px 9px; flex-shrink:0; border-radius:5px;
+  }
+  .achieve-item:nth-child(2) .rank{background:var(--teal);}
+  .achieve-item h4{font-size:15px; font-family:'Fraunces',serif; margin:0 0 4px;}
+  .achieve-item p{margin:0; font-size:13.5px; color:var(--graphite);}
+  @media (max-width:700px){ .achieve-list{grid-template-columns:1fr;} }
+
+  /* Education */
+  table.edu{width:100%; border-collapse:collapse; font-size:14.5px;}
+  table.edu th{text-align:left; font-family:'IBM Plex Mono',monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--graphite); padding:10px 12px; border-bottom:2px solid var(--ink);}
+  table.edu td{padding:12px; border-bottom:1px solid var(--line); color:var(--graphite);}
+  table.edu tr:hover td{background:var(--paper-dim);}
+  table.edu td.score{font-family:'IBM Plex Mono',monospace; color:var(--ink); font-weight:500;}
+
+  /* Off the clock / interests */
+  .off-clock{display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .off-card{background:var(--paper); padding:18px 14px; text-align:center; transition:background .2s, transform .2s;}
+  .off-card:hover{background:var(--paper-dim); transform:translateY(-4px);}
+  .glyph{font-size:20px; margin-bottom:8px; color:var(--marigold);}
+  .off-card:nth-child(2) .glyph{color:var(--coral);}
+  .off-card:nth-child(3) .glyph{color:var(--teal);}
+  .off-card:nth-child(4) .glyph{color:var(--violet);}
+  .off-card:nth-child(5) .glyph{color:var(--ink);}
+  .off-card h4{font-size:13.5px; margin-bottom:4px;}
+  .off-card p{margin:0; font-size:11.5px; color:var(--graphite); line-height:1.4;}
+  @media (max-width:760px){ .off-clock{grid-template-columns:repeat(2,1fr);} }
+
+  /* Contact */
+  .contact-block{display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:start;}
+  .contact-list{list-style:none; margin:0; padding:0;}
+  .contact-list li{padding:14px 0; border-top:1px dashed var(--line); display:flex; flex-direction:column; gap:4px;}
+  .contact-list li:first-child{border-top:none;}
+  .contact-list .label{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--teal);}
+  .contact-list a{text-decoration:none; font-size:15px; border-bottom:1px solid var(--ink);}
+  .contact-list a:hover{color:var(--marigold); border-color:var(--marigold);}
+  @media (max-width:700px){ .contact-block{grid-template-columns:1fr;} }
+
+  footer{padding:30px 0 46px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--graphite);}
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+  footer a{text-decoration:none; border-bottom:1px solid var(--graphite);}
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="mobile-progress" id="mobileProgress"></div>
+
+<div class="reach-meter" aria-hidden="true">
+  <div class="reach-track">
+    <div class="reach-fill" id="reachFill"></div>
+    <div class="reach-dot" id="reachDot"></div>
+  </div>
+  <div class="reach-label"><b id="reachNum">0</b>reach</div>
+</div>
+
+<header class="site">
+  <div class="wrap nav-inner">
+    <a href="#hero" style="text-decoration:none;"><div class="monogram">DJ</div></a>
+    <nav class="links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#por">Positions</a>
+      <a href="#recognition">Recognition</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <a class="nav-cta" href="#contact">Get in touch</a>
+      <button class="burger" id="burgerBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="hero" class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="hero-text">
+          <div class="eyebrow-line">Campaign Brief · Rev. 2026 · IMT Hyderabad</div>
+          <h1 class="name">Danayal <em>Johar</em></h1>
+          <p class="role-line">Growth marketing, digital strategy &amp; event operations — I read a room the way I'd read a campaign brief: find what's actually moving the needle, then coordinate everyone toward it.</p>
+        </div>
+        <div class="photo-frame">
+          <div class="photo-inner">
+            <!-- Replace the line below with: <img src="images/your-photo.jpg" alt="Danayal Johar"> -->
+            <div class="photo-placeholder"></span><img src="images/photo.jpeg" alt="Danayal Johar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="stat-strip">
+        <div class="stat reveal"><div class="stat-num" data-count="2000" data-suffix="+">0</div><div class="stat-label">attendees coordinated at Impelz, IMT's annual event</div></div>
+        <div class="stat reveal"><div class="stat-num" data-count="6.28">0</div><div class="stat-label">CGPA — PGDM, IMT Hyderabad</div></div>
+        <div class="stat reveal"><div class="stat-num" data-count="79.5" data-suffix="%">0</div><div class="stat-label">BBA (Foreign Trade), DAVV Indore</div></div>
+        <div class="stat reveal"><div class="stat-num" data-text="Gold">0</div><div class="stat-label">medal — college-level Kabaddi Championship</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stitch"></div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="tag-label"><span class="num">01</span> The Brief</div>
+        <h2 class="section-title">About me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>PGDM candidate specializing in Marketing and Operations at IMT Hyderabad, with hands-on exposure in growth marketing, digital strategy, stakeholder coordination, and event operations. I hold a BBA in Foreign Trade from Devi Ahilya Vishwavidyalaya, with a habit of pairing analytical thinking with fast, practical execution.</p>
+          <p>I've led through strategic club activities, coordinated a 2,000-attendee annual event, and kept dining operations running for an entire campus — different rooms, same instinct: structure first, then momentum.</p>
+        </div>
+        <div class="swatch-grid">
+          <div class="swatch"><div class="swatch-chip">01</div><div><div class="swatch-name">Digital &amp; Growth Marketing</div><div class="swatch-code">SKILL 01</div></div></div>
+          <div class="swatch"><div class="swatch-chip">02</div><div><div class="swatch-name">Strategic Planning</div><div class="swatch-code">SKILL 02</div></div></div>
+          <div class="swatch"><div class="swatch-chip">03</div><div><div class="swatch-name">Event Operations</div><div class="swatch-code">SKILL 03</div></div></div>
+          <div class="swatch"><div class="swatch-chip">04</div><div><div class="swatch-name">Presentation Design (Canva, Photoshop)</div><div class="swatch-code">SKILL 04</div></div></div>
+          <div class="swatch"><div class="swatch-chip">05</div><div><div class="swatch-name">Business Communication</div><div class="swatch-code">SKILL 05</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stitch"></div>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="tag-label"><span class="num">02</span> The Work</div>
+        <h2 class="section-title">Experience</h2>
+        <p class="section-sub">Tap a role to expand it.</p>
+      </div>
+
+      <div class="role-card reveal" onclick="this.classList.toggle('open')">
+        <div class="role-meta">
+          <span class="org">SR's Adyapan Edu-tech Pvt. Ltd</span>
+          <span class="when">Internship</span>
+          <span class="role-chip">GROWTH &amp; DIGITAL STRATEGY</span>
+        </div>
+        <div>
+          <div class="role-title">Growth Marketing &amp; Digital Strategy Intern</div>
+          <div class="role-hint">+ view details</div>
+          <ul>
+            <li>Assisted in growth marketing and digital engagement initiatives.</li>
+            <li>Contributed to content planning and customer engagement strategies.</li>
+            <li>Supported brand positioning and digital presence optimization through coordinated marketing efforts.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stitch"></div>
+
+  <section id="por">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="tag-label"><span class="num">03</span> The Operations</div>
+        <h2 class="section-title">Positions of Responsibility</h2>
+        <p class="section-sub">IMT Hyderabad · 2025 – Present</p>
+      </div>
+      <div class="two-col">
+        <div class="alt-block reveal">
+          <h3>Campus &amp; Club Roles</h3>
+          <div class="por-item">
+            <div class="role-org">Core Member, Mezzo (Mess Committee)</div>
+            <span class="role-when">Dining Operations</span>
+            <p>Coordinate dining operations and daily service activities; assist in vendor coordination and issue resolution for student dining services.</p>
+          </div>
+          <div class="por-item">
+            <div class="role-org">Core Member, Athena (Strategic Club)</div>
+            <span class="role-when">Strategy &amp; Analytics</span>
+            <p>Plan and execute strategic, analytical events focused on decision-making; coordinate engagement activities promoting strategic thinking among students.</p>
+          </div>
+          <div class="por-item">
+            <div class="role-org">Core Member, Impelz (Annual Event)</div>
+            <span class="role-when">2,000+ Attendees</span>
+            <p>Managed operational coordination for 2,000+ student attendees nationwide; contributed to event branding, promotion, and stakeholder coordination.</p>
+          </div>
+        </div>
+        <div class="alt-block reveal">
+          <h3>Certifications</h3>
+          <ul class="cert-list">
+            <li>Foundations of Digital Marketing and E-commerce — Google</li>
+            <li>Attract and Engage Customers with Digital Marketing — Google</li>
+            <li>Optimization for Decision Making — University of Minnesota</li>
+            <li>AI Tools &amp; ChatGPT Workshop — be10x</li>
+            <li>Diploma in Agricultural Extension Services for Input Dealers (DAESI) — MANAGE Hyderabad</li>
+            <li>Multimedia: Excel, Photoshop, MS Office, Design — MITRA</li>
+            <li>Skill Development Program — Infosys</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stitch"></div>
+
+  <section id="recognition">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="tag-label"><span class="num">04</span> The Finish</div>
+        <h2 class="section-title">Recognition</h2>
+      </div>
+      <div class="achieve-list">
+        <div class="achieve-item reveal">
+          <div class="rank">GOLD</div>
+          <div><h4>College-level Kabaddi Championship</h4><p>Individual honor for competitive performance</p></div>
+        </div>
+        <div class="achieve-item reveal">
+          <div class="rank">WINNER</div>
+          <div><h4>Debate League</h4><p>IMT Hyderabad</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stitch"></div>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="tag-label"><span class="num">05</span> Foundations</div>
+        <h2 class="section-title">Education</h2>
+      </div>
+      <table class="edu reveal">
+        <thead><tr><th>Degree</th><th>Institute</th><th>Year</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr><td>PGDM</td><td>IMT, Hyderabad</td><td>2027</td><td class="score">6.28</td></tr>
+          <tr><td>BBA (Foreign Trade)</td><td>Devi Ahilya Vishwavidyalaya, Indore</td><td>2024</td><td class="score">79.50%</td></tr>
+          <tr><td>XII</td><td>Vandana Convent School, Guna</td><td>2021</td><td class="score">85.60%</td></tr>
+          <tr><td>X</td><td>Vandana Convent School, Guna</td><td>2019</td><td class="score">83.80%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="stitch"></div>
+
+  <section id="off-clock">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="tag-label"><span class="num">06</span> Off the Clock</div>
+        <h2 class="section-title">Beyond the brief</h2>
+      </div>
+      <div class="off-clock">
+        <div class="off-card reveal"><div class="glyph">◆</div><h4>Business Strategy</h4><p>Case-cracking as a habit</p></div>
+        <div class="off-card reveal"><div class="glyph">▲</div><h4>Digital Marketing</h4><p>Always testing a new channel</p></div>
+        <div class="off-card reveal"><div class="glyph">●</div><h4>Sports</h4><p>Kabaddi &amp; competitive play</p></div>
+        <div class="off-card reveal"><div class="glyph">■</div><h4>Event Promotion</h4><p>Turning crowds into experiences</p></div>
+        <div class="off-card reveal"><div class="glyph">✦</div><h4>Agriculture</h4><p>Rooted interest, DAESI-certified</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stitch"></div>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-block">
+        <div class="reveal">
+          <div class="tag-label"><span class="num">07</span> Get in Touch</div>
+          <h2 class="section-title">Let's talk strategy.</h2>
+          <p class="role-line" style="margin-top:16px;">Open to marketing, growth, and operations conversations — campaign deck or live event floor, I'm equally at home in either.</p>
+        </div>
+        <ul class="contact-list reveal">
+          <li><span class="label">Email</span><a href="mailto:danayaljohar@imthyderabad.edu.in">danayaljohar@imthyderabad.edu.in</a></li>
+          <li><span class="label">Phone</span><a href="tel:+919303717767">+91 93037 17767</a></li>
+          <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/danayal-johar-106a34343/" target="_blank" rel="noopener">Danayal Johar ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Danayal Johar — built for the next brief.</span>
+    <a href="#hero">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+  // Cursor glow follows pointer
+  const glow = document.getElementById('cursorGlow');
+  document.addEventListener('mousemove', (e)=>{
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  // Scroll progress -> reach meter + mobile bar
+  const reachFill = document.getElementById('reachFill');
+  const reachDot = document.getElementById('reachDot');
+  const reachNum = document.getElementById('reachNum');
+  const mobileProgress = document.getElementById('mobileProgress');
+  function onScroll(){
+    const h = document.documentElement;
+    const scrolled = h.scrollTop;
+    const max = h.scrollHeight - h.clientHeight;
+    const pct = max > 0 ? Math.min(100, (scrolled / max) * 100) : 0;
+    reachFill.style.height = pct + '%';
+    reachDot.style.bottom = pct + '%';
+    reachNum.textContent = Math.round(pct * 20) + (pct >= 99.5 ? '+' : '');
+    mobileProgress.style.width = pct + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // Count-up stats
+  const counters = document.querySelectorAll('.stat-num');
+  const cio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const el = e.target;
+      cio.unobserve(el);
+      if(el.dataset.text){ el.textContent = el.dataset.text; return; }
+      const target = parseFloat(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      const isDecimal = String(target).includes('.');
+      const duration = 900;
+      const start = performance.now();
+      function tick(now){
+        const p = Math.min(1, (now - start) / duration);
+        const val = target * p;
+        el.textContent = (isDecimal ? val.toFixed(2) : Math.round(val)) + suffix;
+        if(p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, {threshold:0.4});
+  counters.forEach(el=>cio.observe(el));
+
+  // Scroll-spy nav
+  const navLinks = document.querySelectorAll('nav.links a');
+  const sections = Array.from(navLinks).map(a=>document.querySelector(a.getAttribute('href')));
+  const sio = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const id = '#' + entry.target.id;
+        navLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href')===id));
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  sections.forEach(s=>{ if(s) sio.observe(s); });
+
+  // Mobile burger menu
+  const burger = document.getElementById('burgerBtn');
+  const navEl = document.getElementById('navLinks');
+  burger.addEventListener('click', ()=> navEl.classList.toggle('open'));
+  navLinks.forEach(a=>a.addEventListener('click', ()=> navEl.classList.remove('open')));
+</script>
+
+</body>
+</html>
